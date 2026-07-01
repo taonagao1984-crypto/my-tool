@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>残高シミュレーター</title>
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="残高シミュ" />
+<meta name="theme-color" content="#0C1230" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEpElEQVR42u3dsW4jVRSH8etRJHbZXUBGayiQEd3IHY/BK7jxs/kpeAy6yB2iA+9uoAAEVWiwBCFe4rHHc+85v09KlUSee+abv889mYxny379RQGCcFNKuVcGRKFTAhAaIDRAaIDQyIspByQ0QGiA0AChQWggBqYckNAAoQFCA4QGoQFCA9VhbAcJDRAaIDRAaBAaiIEpByQ0QGiA0AChQWggBjdKUC93+9sfT/2d+WL1eXahje3qkPensS6C+WL1mYRGMxKf8jrR5SZ0YJHf99pRxSZ0AokzpTahk4kcPbWN7ZLL3PLxHktoU47Li7Fv/SKcL1YLCY2mZY6wDkJfiN227KPI3LLUs2W/fk3H4RKXUsrim9vwa22lBTHlGCjxgQwyH9K6BakJPVDkTDK3JDWhB4icUeZWpDa2Oy7ym2PfyyrzA6lf1yo0nigymf8l9ZsapTa2O0Fm1I+EPkFk6Vx/SndkJvO5UhOazKQeseW4TyjyWxpenCo86sgsnS+U0m8JTWZSE1qb8RR++P67lBdVR+Z46XyQeQqpp07pjsyIltD3wb9S8TCVJ2o9JjvfoRN6ty3vhvxeq+3GMXmvLfXd/vbdVDW4IXOODeDhZ7786uvQtZgt+/WczLE2g48xhcjzxepTm0IM5pi00VM5tNCZWo2nyJtJ5nBCnyuzvwy2vzmMNrbDP1K5knQ2thuYzndUzttq2BSC0NIZhG4EG8LRNoZ3hJbOGIgHzeAaXM2xphN6ty0/cwV6aBAaILR2A4QGCA2UUhod2+225RenrimM7QBCg9BKAEIHZP/tShFGYL5YfUJoG0IMxM1JGJur+qXlgB4aILSNYcYN4ceEBggNEFrbEazdKMXYDuMxiVcSWkqPkc4faTkAQgOE1nYEbTcIjZAJ7RnQUvpS6fxqaj+aS+h+U16RulqZ9dAAoW0QpTOhSR1dZkKTOlw9mvwUrH5TXtKpig36y9rckNBSOlQdCE3qUOtvVuip246sUh/WXWvbJ6FJHWq9hCZ1qHXOlv36RcuF3m3Lr7UcS8TPOnxM5JqnTBE+vF6KXX891frQfMvRb8oLUl9vHbXV+yE3uuDxZGixBWn9ggyxKaw1NVqT4/+Ot/Z0ltDSOlzvP1v26w+jLGa3Lb+1cJw1yH2qxC2k8yGhPWgmUWqfkcZNeDJb9uvnkWTZbcvvLR73mHKf21L0m9LMu3g4oVuW+hKSX7ofbklmm8LGpw74LyHv5WgtVdSR0KRWv1xCkzpn3Yzt8BjNOhH+fuh+U57zM0+9OicJkerUOVmIVJ/OSUOkunROHpkjrSfllKPflGellLLblj8Si/ws4rpS/9d31JOaed3pH2OQTero63VzUpIWJMuF60EzCU56pnchCR04rTPuEQgdUOysm92D0G5Oer8cH/wt9p+tHGtmJHQAsYlM6IvIM6XcJCZ083KTmNCTJuY5kpOX0DZpMOVALPylEIQGCA0QGiA0EmPKAQkNEBogNEBoEBogNFAdxnaQ0AChAUIDhAahgRiYckBCA4QGCA0QGoQGCA1Uh7EdJDRAaIDQAKFBaCAGphyQ0AChAUIDhAahgRj8BchAPhZj3jKEAAAAAElFTkSuQmCC" />
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEpElEQVR42u3dsW4jVRSH8etRJHbZXUBGayiQEd3IHY/BK7jxs/kpeAy6yB2iA+9uoAAEVWiwBCFe4rHHc+85v09KlUSee+abv889mYxny379RQGCcFNKuVcGRKFTAhAaIDRAaIDQyIspByQ0QGiA0AChQWggBqYckNAAoQFCA4QGoQFCA9VhbAcJDRAaIDRAaBAaiIEpByQ0QGiA0AChQWggBjdKUC93+9sfT/2d+WL1eXahje3qkPensS6C+WL1mYRGMxKf8jrR5SZ0YJHf99pRxSZ0AokzpTahk4kcPbWN7ZLL3PLxHktoU47Li7Fv/SKcL1YLCY2mZY6wDkJfiN227KPI3LLUs2W/fk3H4RKXUsrim9vwa22lBTHlGCjxgQwyH9K6BakJPVDkTDK3JDWhB4icUeZWpDa2Oy7ym2PfyyrzA6lf1yo0nigymf8l9ZsapTa2O0Fm1I+EPkFk6Vx/SndkJvO5UhOazKQeseW4TyjyWxpenCo86sgsnS+U0m8JTWZSE1qb8RR++P67lBdVR+Z46XyQeQqpp07pjsyIltD3wb9S8TCVJ2o9JjvfoRN6ty3vhvxeq+3GMXmvLfXd/vbdVDW4IXOODeDhZ7786uvQtZgt+/WczLE2g48xhcjzxepTm0IM5pi00VM5tNCZWo2nyJtJ5nBCnyuzvwy2vzmMNrbDP1K5knQ2thuYzndUzttq2BSC0NIZhG4EG8LRNoZ3hJbOGIgHzeAaXM2xphN6ty0/cwV6aBAaILR2A4QGCA2UUhod2+225RenrimM7QBCg9BKAEIHZP/tShFGYL5YfUJoG0IMxM1JGJur+qXlgB4aILSNYcYN4ceEBggNEFrbEazdKMXYDuMxiVcSWkqPkc4faTkAQgOE1nYEbTcIjZAJ7RnQUvpS6fxqaj+aS+h+U16RulqZ9dAAoW0QpTOhSR1dZkKTOlw9mvwUrH5TXtKpig36y9rckNBSOlQdCE3qUOtvVuip246sUh/WXWvbJ6FJHWq9hCZ1qHXOlv36RcuF3m3Lr7UcS8TPOnxM5JqnTBE+vF6KXX891frQfMvRb8oLUl9vHbXV+yE3uuDxZGixBWn9ggyxKaw1NVqT4/+Ot/Z0ltDSOlzvP1v26w+jLGa3Lb+1cJw1yH2qxC2k8yGhPWgmUWqfkcZNeDJb9uvnkWTZbcvvLR73mHKf21L0m9LMu3g4oVuW+hKSX7ofbklmm8LGpw74LyHv5WgtVdSR0KRWv1xCkzpn3Yzt8BjNOhH+fuh+U57zM0+9OicJkerUOVmIVJ/OSUOkunROHpkjrSfllKPflGellLLblj8Si/ws4rpS/9d31JOaed3pH2OQTero63VzUpIWJMuF60EzCU56pnchCR04rTPuEQgdUOysm92D0G5Oer8cH/wt9p+tHGtmJHQAsYlM6IvIM6XcJCZ083KTmNCTJuY5kpOX0DZpMOVALPylEIQGCA0QGiA0EmPKAQkNEBogNEBoEBogNFAdxnaQ0AChAUIDhAahgRiYckBCA4QGCA0QGoQGCA1Uh7EdJDRAaIDQAKFBaCAGphyQ0AChAUIDhAahgRj8BchAPhZj3jKEAAAAAElFTkSuQmCC" />
+<link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22%E6%AE%8B%E9%AB%98%E3%82%B7%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%BF%E3%83%BC%22%2C%22short_name%22%3A%22%E6%AE%8B%E9%AB%98%E3%82%B7%E3%83%9F%E3%83%A5%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230C1230%22%2C%22theme_color%22%3A%22%230C1230%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEpElEQVR42u3dsW4jVRSH8etRJHbZXUBGayiQEd3IHY/BK7jxs/kpeAy6yB2iA%2B9uoAAEVWiwBCFe4rHHc%2B85v09KlUSee%2Babv889mYxny379RQGCcFNKuVcGRKFTAhAaIDRAaIDQyIspByQ0QGiA0AChQWggBqYckNAAoQFCA4QGoQFCA9VhbAcJDRAaIDRAaBAaiIEpByQ0QGiA0AChQWggBjdKUC93%2B9sfT/2d%2BWL1eXahje3qkPensS6C%2BWL1mYRGMxKf8jrR5SZ0YJHf99pRxSZ0AokzpTahk4kcPbWN7ZLL3PLxHktoU47Li7Fv/SKcL1YLCY2mZY6wDkJfiN227KPI3LLUs2W/fk3H4RKXUsrim9vwa22lBTHlGCjxgQwyH9K6BakJPVDkTDK3JDWhB4icUeZWpDa2Oy7ym2PfyyrzA6lf1yo0nigymf8l9ZsapTa2O0Fm1I%2BEPkFk6Vx/SndkJvO5UhOazKQeseW4TyjyWxpenCo86sgsnS%2BU0m8JTWZSE1qb8RR%2B%2BP67lBdVR%2BZ46XyQeQqpp07pjsyIltD3wb9S8TCVJ2o9JjvfoRN6ty3vhvxeq%2B3GMXmvLfXd/vbdVDW4IXOODeDhZ7786uvQtZgt%2B/WczLE2g48xhcjzxepTm0IM5pi00VM5tNCZWo2nyJtJ5nBCnyuzvwy2vzmMNrbDP1K5knQ2thuYzndUzttq2BSC0NIZhG4EG8LRNoZ3hJbOGIgHzeAaXM2xphN6ty0/cwV6aBAaILR2A4QGCA2UUhod2%2B225RenrimM7QBCg9BKAEIHZP/tShFGYL5YfUJoG0IMxM1JGJur%2BqXlgB4aILSNYcYN4ceEBggNEFrbEazdKMXYDuMxiVcSWkqPkc4faTkAQgOE1nYEbTcIjZAJ7RnQUvpS6fxqaj%2BaS%2Bh%2BU16RulqZ9dAAoW0QpTOhSR1dZkKTOlw9mvwUrH5TXtKpig36y9rckNBSOlQdCE3qUOtvVuip246sUh/WXWvbJ6FJHWq9hCZ1qHXOlv36RcuF3m3Lr7UcS8TPOnxM5JqnTBE%2BvF6KXX891frQfMvRb8oLUl9vHbXV%2ByE3uuDxZGixBWn9ggyxKaw1NVqT4/%2BOt/Z0ltDSOlzvP1v26w%2BjLGa3Lb%2B1cJw1yH2qxC2k8yGhPWgmUWqfkcZNeDJb9uvnkWTZbcvvLR73mHKf21L0m9LMu3g4oVuW%2BhKSX7ofbklmm8LGpw74LyHv5WgtVdSR0KRWv1xCkzpn3Yzt8BjNOhH%2Bfuh%2BU57zM0%2B9OicJkerUOVmIVJ/OSUOkunROHpkjrSfllKPflGellLLblj8Si/ws4rpS/9d31JOaed3pH2OQTero63VzUpIWJMuF60EzCU56pnchCR04rTPuEQgdUOysm92D0G5Oer8cH/wt9p%2BtHGtmJHQAsYlM6IvIM6XcJCZ083KTmNCTJuY5kpOX0DZpMOVALPylEIQGCA0QGiA0EmPKAQkNEBogNEBoEBogNFAdxnaQ0AChAUIDhAahgRiYckBCA4QGCA0QGoQGCA1Uh7EdJDRAaIDQAKFBaCAGphyQ0AChAUIDhAahgRj8BchAPhZj3jKEAAAAAElFTkSuQmCC%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image/png%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D' />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+  :root{
+    --bg:#0C1230; --bg2:#121A40; --card:#1A2350; --line:#2A3568;
+    --ink:#EDF1FF; --mute:#8590C2; --gold:#F6C95A;
+    --mint:#4FE6B2; --coral:#FF6E84; --blue:#6E8CFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:radial-gradient(120% 80% at 50% -10%, var(--bg2), var(--bg));
+    color:var(--ink);
+    font-family:'Outfit', system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    -webkit-tap-highlight-color:transparent;
+    color-scheme:dark;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));}
+  input,textarea,button{font-family:inherit;}
+  input::placeholder,textarea::placeholder{color:var(--mute);opacity:.7;}
+  input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;}
+  button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";}
+  .eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:4px;color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.08em;}
+  h1{margin:0 0 18px;font-size:24px;font-weight:800;letter-spacing:-.01em;}
+  .hero{border-radius:22px;padding:26px 22px;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);box-shadow:0 20px 50px -24px rgba(0,0,0,.7);margin-bottom:22px;}
+  .hero .cap{color:var(--mute);font-size:13px;font-weight:600;margin-bottom:6px;}
+  .hero .big{font-size:46px;font-weight:800;line-height:1;letter-spacing:-.02em;}
+  .hero .meta{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);}
+  .hero .meta b{font-weight:700;}
+  .warn{margin-top:12px;font-size:12.5px;color:var(--coral);background:rgba(255,110,132,.1);border:1px solid rgba(255,110,132,.3);border-radius:12px;padding:8px 12px;}
+  .label{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px;letter-spacing:.02em;}
+  .field{position:relative;margin-bottom:22px;}
+  .field .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;}
+  .field .yen{position:absolute;left:42px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:700;}
+  .current{width:100%;padding:13px 14px 13px 56px;font-size:18px;font-weight:700;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);}
+  .seg-row{display:flex;gap:6px;margin-bottom:10px;}
+  .seg{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--mute);font-weight:700;font-size:14px;cursor:pointer;}
+  .seg.exp.on{border-color:var(--coral);background:rgba(255,110,132,.13);color:var(--coral);}
+  .seg.inc.on{border-color:var(--mint);background:rgba(79,230,178,.13);color:var(--mint);}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  .preset{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;}
+  .preset.on{background:var(--line);}
+  .add-row{display:flex;gap:8px;margin-bottom:8px;}
+  .in-name{flex:1.4;min-width:0;padding:13px 14px;font-size:15px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);}
+  .in-amt{flex:1;min-width:0;padding:13px 14px;font-size:15px;font-weight:600;border-radius:13px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);}
+  .add-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;border-radius:13px;border:none;background:var(--blue);color:#fff;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:24px;}
+  .list-head{width:100%;display:flex;align-items:center;gap:8px;background:none;border:none;color:var(--mute);padding:4px 2px 10px;cursor:pointer;}
+  .list-head .t{font-size:13px;font-weight:700;}
+  .list-head .rule{flex:1;height:1px;background:var(--line);}
+  .list{display:flex;flex-direction:column;gap:8px;}
+  .item{border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden;}
+  .item.open{border-color:var(--blue);}
+  .item-row{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;background:none;border:none;color:var(--ink);cursor:pointer;text-align:left;}
+  .badge{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;font-size:15px;font-weight:800;}
+  .badge.exp{background:rgba(255,110,132,.13);color:var(--coral);}
+  .badge.inc{background:rgba(79,230,178,.13);color:var(--mint);}
+  .item-name{font-size:15px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .item-memo{font-size:12px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .item-amt{font-size:15px;font-weight:700;white-space:nowrap;}
+  .item-amt.exp{color:var(--coral);}
+  .item-amt.inc{color:var(--mint);}
+  .chev{color:var(--mute);transition:transform .2s;display:inline-block;font-size:12px;}
+  .chev.up{transform:rotate(180deg);}
+  .panel{padding:4px 14px 14px;border-top:1px solid var(--line);}
+  .panel .edit-row{display:flex;gap:8px;margin-bottom:8px;}
+  .panel .e-name{flex:1.4;min-width:0;padding:11px 12px;font-size:14px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);}
+  .panel .e-amt{flex:1;min-width:0;padding:11px 12px;font-size:14px;font-weight:600;border-radius:11px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);}
+  .panel textarea{width:100%;padding:11px 12px;font-size:14px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);resize:vertical;margin-bottom:10px;}
+  .panel .btns{display:flex;gap:8px;}
+  .del-btn{display:inline-flex;align-items:center;gap:5px;background:rgba(255,110,132,.12);border:1px solid rgba(255,110,132,.3);color:var(--coral);border-radius:10px;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer;}
+  .done-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--blue);border:none;color:#fff;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;}
+  .empty{text-align:center;color:var(--mute);font-size:13.5px;padding:24px 0;border:1px dashed var(--line);border-radius:16px;}
+  .footer{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;}
+  .ghost{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);color:var(--mute);border-radius:11px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;}
+  .note{margin-top:22px;font-size:11.5px;color:var(--mute);text-align:center;line-height:1.6;}
+  .save-flash{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--line);color:var(--ink);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;pointer-events:none;z-index:10;}
+  .save-flash.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .month-head{display:flex;align-items:center;gap:10px;margin:18px 2px 8px;scroll-margin-top:14px;width:100%;background:none;border:none;padding:0;cursor:pointer;text-align:left;color:inherit;font:inherit;}
+  .mchev{color:var(--mute);font-size:11px;flex-shrink:0;transition:transform .2s;}
+  .mchev.up{transform:rotate(180deg);}
+  .month-head .m{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.02em;}
+  .month-head .rule{flex:1;height:1px;background:var(--line);}
+  .month-head .sum{font-size:12.5px;font-weight:700;white-space:nowrap;}
+  .item-sub{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .item-sub .dot{opacity:.5;}
+  .add-row2{margin-bottom:8px;}
+  .date-lab{display:block;font-size:12px;color:var(--mute);margin-bottom:6px;}
+  .in-date{width:100%;padding:12px 14px;font-size:15px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);}
+  .panel .e-date{width:100%;padding:11px 12px;font-size:14px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);margin-bottom:10px;}
+  .e-date-lab{display:block;font-size:12px;color:var(--mute);margin:2px 2px 6px;}
+  .in-date::-webkit-datetime-edit,.e-date::-webkit-datetime-edit{color:var(--ink);}
+  .in-date:invalid::-webkit-datetime-edit,.e-date:invalid::-webkit-datetime-edit{color:var(--mute);}
+  .in-date::-webkit-calendar-picker-indicator,.e-date::-webkit-calendar-picker-indicator{filter:invert(0.9);opacity:.7;}
+  .month-nav{margin-bottom:14px;}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:8px 13px;cursor:pointer;}
+  .chip .cl{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;}
+  .chip .cn{font-size:11px;font-weight:700;white-space:nowrap;}
+  .msum{display:flex;flex-direction:column;gap:6px;}
+  .msum-lab{font-size:12px;font-weight:700;color:var(--mute);margin:2px 2px 6px;}
+  .msum-row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;}
+  .msum-row:active{border-color:var(--blue);}
+  .msum-row .ml{font-size:13.5px;font-weight:700;color:var(--ink);}
+  .msum-row .mnet{font-size:12px;font-weight:600;margin-left:auto;white-space:nowrap;}
+  .msum-row .mbal{font-size:14px;font-weight:800;white-space:nowrap;min-width:104px;text-align:right;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">💰 手元 − 支出 ＝ 残高</div>
+    <h1>残高シミュレーター</h1>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="cap">残高</div>
+      <div class="big tnum" id="remVal">¥0</div>
+      <div class="meta">
+        <span>収入 <b class="tnum" id="incVal" style="color:var(--mint)">+¥0</b></span>
+        <span>支出 <b class="tnum" id="expVal" style="color:var(--coral)">−¥0</b></span>
+      </div>
+      <div class="warn" id="warn" style="display:none"></div>
+    </div>
+
+    <!-- ② 追加 -->
+    <div class="label">支出・収入を追加</div>
+    <div class="seg-row">
+      <button class="seg exp on" id="segExp" onclick="setAddType('expense')">支出</button>
+      <button class="seg inc" id="segInc" onclick="setAddType('income')">収入</button>
+    </div>
+    <div class="presets" id="presets"></div>
+    <div class="add-row">
+      <input class="in-name" id="addName" placeholder="項目名（例：家賃）" />
+      <input class="in-amt tnum" id="addAmount" inputmode="numeric" placeholder="金額" />
+    </div>
+    <div class="add-row2">
+      <span class="date-lab">📅 日付（任意・月ごとにまとまるよ）</span>
+      <input class="in-date" id="addDate" type="date" />
+    </div>
+    <button class="add-btn" onclick="addFromForm()">＋ 追加する</button>
+
+    <!-- リスト -->
+    <div id="listSection"></div>
+
+    <p class="note">
+      入力した内容はこのファイルに自動保存されるよ（同じ端末・同じファイルを開く限り消えない）。<br>
+      心配なら下の「バックアップ保存」でファイルに書き出しとくと無敵🌙
+    </p>
+  </div>
+
+  <div class="save-flash" id="flash">保存したよ ✨</div>
+
+  <!-- バックアップ復元用の隠しinput -->
+  <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)" />
+
+<script>
+"use strict";
+
+var STORAGE_KEY = "balance-sim-v1";
+var PRESETS = ["家賃","食費","光熱費","通信費","交通費","サブスク","その他"];
+
+var state = { items:[], addType:"expense", collapsed:false, monthCollapsed:{}, openId:null };
+
+// ---------- utils ----------
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function yen(n){ n = isFinite(n)?n:0; return n.toLocaleString("ja-JP",{maximumFractionDigits:0}); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function onlyDigits(s){ return String(s).replace(/[^\d]/g,""); }
+
+// ---------- persistence ----------
+var flashTimer=null;
+function flash(){
+  var f=document.getElementById("flash");
+  f.classList.add("show");
+  clearTimeout(flashTimer);
+  flashTimer=setTimeout(function(){ f.classList.remove("show"); },1100);
+}
+function save(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ items:state.items }));
+    flash();
+  }catch(e){ /* localStorageが使えない環境ではバックアップ機能で対応 */ }
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      var d = JSON.parse(raw);
+      state.items = Array.isArray(d.items) ? d.items : [];
+    }
+  }catch(e){}
+}
+
+// ---------- calc ----------
+function totals(){
+  var exp=0, inc=0;
+  state.items.forEach(function(i){
+    var a = Number(i.amount)||0;
+    if(i.type==="income") inc+=a; else exp+=a;
+  });
+  return { exp:exp, inc:inc, rem:inc-exp };
+}
+function recalc(){
+  var t = totals();
+  var pos = t.rem>=0;
+  var remEl=document.getElementById("remVal");
+  remEl.textContent = "¥"+yen(t.rem);
+  remEl.style.color = pos ? "var(--mint)" : "var(--coral)";
+  document.getElementById("incVal").textContent="+¥"+yen(t.inc);
+  document.getElementById("expVal").textContent = "−¥"+yen(t.exp);
+  var warn=document.getElementById("warn");
+  if(!pos){ warn.style.display=""; warn.textContent="支出が ¥"+yen(Math.abs(t.rem))+" オーバーしてるよ⚡ 収入足すか支出見直そ！"; }
+  else { warn.style.display="none"; }
+}
+
+// ---------- form ----------
+function setAddType(t){
+  state.addType=t;
+  document.getElementById("segExp").classList.toggle("on", t==="expense");
+  document.getElementById("segInc").classList.toggle("on", t==="income");
+}
+function renderPresets(){
+  var el=document.getElementById("presets");
+  el.innerHTML="";
+  PRESETS.forEach(function(p){
+    var b=document.createElement("button");
+    b.className="preset"; b.textContent=p;
+    b.onclick=function(){ document.getElementById("addName").value=p; document.getElementById("addAmount").focus(); };
+    el.appendChild(b);
+  });
+}
+function addFromForm(){
+  var name=document.getElementById("addName").value.trim();
+  var amt=Number(onlyDigits(document.getElementById("addAmount").value));
+  if(!name || !amt) return;
+  var date=document.getElementById("addDate").value || "";
+  state.items.push({ id:uid(), name:name, amount:amt, type:state.addType, memo:"", date:date });
+  document.getElementById("addName").value="";
+  document.getElementById("addAmount").value="";
+  document.getElementById("addDate").value="";
+  save(); renderList(); recalc();
+}
+
+// ---------- items ----------
+function toggleOpen(id){ state.openId = (state.openId===id)?null:id; renderList(); }
+function toggleCollapse(){ state.collapsed=!state.collapsed; renderList(); }
+function setItemType(id,t){
+  var it=find(id); if(it){ it.type=t; save(); recalc(); renderList(); }
+}
+function updateField(id,field,val){
+  var it=find(id); if(!it) return;
+  if(field==="amount") val = Number(onlyDigits(val))||0;
+  it[field]=val; save(); recalc();
+  // テキスト編集中はリスト再描画しない（フォーカス維持のため）
+}
+function removeItem(id){
+  if(!confirm("この項目を削除する？")) return;
+  state.items = state.items.filter(function(i){ return i.id!==id; });
+  state.openId=null; save(); renderList(); recalc();
+}
+function resetAll(){
+  if(!confirm("入力した内容を全部消すよ？ ほんとにいい？")) return;
+  state.items=[]; state.openId=null;
+  save(); renderList(); recalc();
+}
+function find(id){ for(var i=0;i<state.items.length;i++){ if(state.items[i].id===id) return state.items[i]; } return null; }
+
+// ---------- render list ----------
+function monthLabel(key){
+  if(key==="none") return "日付なし";
+  var q=key.split("-");
+  return q[0]+"年"+parseInt(q[1],10)+"月";
+}
+function chipLabel(key){
+  if(key==="none") return "その他";
+  var q=key.split("-");
+  return parseInt(q[1],10)+"月";
+}
+function mdLabel(date){
+  if(!date || date.length<10) return "";
+  var q=date.split("-");
+  return parseInt(q[1],10)+"/"+parseInt(q[2],10);
+}
+function itemHtml(i){
+  var exp = i.type!=="income";
+  var open = state.openId===i.id;
+  var md = mdLabel(i.date);
+  var subs=[];
+  if(md) subs.push('📅 '+md);
+  if(i.memo) subs.push('📝 '+esc(i.memo));
+  var sub = subs.length ? '<span class="item-sub">'+subs.join(' <span class="dot">\u00B7</span> ')+'</span>' : '';
+  var h='<div class="item'+(open?" open":"")+'">';
+  h+='<button class="item-row" onclick="toggleOpen(\''+i.id+'\')">'
+    + '<span class="badge '+(exp?"exp":"inc")+'">'+(exp?"\u2193":"\u2191")+'</span>'
+    + '<span style="flex:1;min-width:0">'
+    +   '<span class="item-name">'+esc(i.name)+'</span>'
+    +   sub
+    + '</span>'
+    + '<span class="item-amt '+(exp?"exp":"inc")+' tnum">'+(exp?"\u2212":"+")+'\u00A5'+yen(Number(i.amount))+'</span>'
+    + '<span class="chev '+(open?"up":"")+'">\u25BE</span>'
+    + '</button>';
+  if(open){
+    h+='<div class="panel">';
+    h+='<div class="seg-row" style="margin:12px 0 10px">'
+      + '<button class="seg exp'+(exp?" on":"")+'" onclick="setItemType(\''+i.id+'\',\'expense\')">支出</button>'
+      + '<button class="seg inc'+(!exp?" on":"")+'" onclick="setItemType(\''+i.id+'\',\'income\')">収入</button>'
+      + '</div>';
+    h+='<div class="edit-row">'
+      + '<input class="e-name" value="'+esc(i.name)+'" placeholder="項目名" oninput="updateField(\''+i.id+'\',\'name\',this.value)" />'
+      + '<input class="e-amt tnum" inputmode="numeric" value="'+esc(i.amount)+'" placeholder="金額" oninput="updateField(\''+i.id+'\',\'amount\',this.value)" />'
+      + '</div>';
+    h+='<label class="e-date-lab">📅 日付（任意）</label>';
+    h+='<input class="e-date" type="date" value="'+esc(i.date||"")+'" onchange="updateDate(\''+i.id+'\',this.value)" />';
+    h+='<textarea rows="2" placeholder="メモ（任意）例：引き落とし / 支払い済み など" oninput="updateField(\''+i.id+'\',\'memo\',this.value)">'+esc(i.memo||"")+'</textarea>';
+    h+='<div class="btns">'
+      + '<button class="del-btn" onclick="removeItem(\''+i.id+'\')">🗑 削除</button>'
+      + '<button class="done-btn" onclick="toggleOpen(\''+i.id+'\')">\u2713 完了</button>'
+      + '</div>';
+    h+='</div>';
+  }
+  h+='</div>';
+  return h;
+}
+function renderList(){
+  var sec=document.getElementById("listSection");
+  if(state.items.length===0){
+    sec.innerHTML='<div class="empty">まだ項目が無いよ。上のプリセットを押すか、自分で入力して追加してね🌙</div>';
+    return;
+  }
+  var html='';
+  html+='<button class="list-head" onclick="toggleCollapse()">'
+      + '<span class="t">内訳（'+state.items.length+'件）</span>'
+      + '<span class="rule"></span>'
+      + '<span style="font-size:13px;font-weight:600">'+(state.collapsed?"開く":"閉じる")+'</span>'
+      + '<span class="chev '+(state.collapsed?"":"up")+'">\u25BE</span>'
+      + '</button>';
+
+  if(!state.collapsed){
+    var groups={};
+    state.items.forEach(function(i){
+      var k=(i.date && i.date.length>=7) ? i.date.slice(0,7) : "none";
+      if(!groups[k]) groups[k]=[];
+      groups[k].push(i);
+    });
+    var keys=Object.keys(groups).filter(function(k){return k!=="none";}).sort();
+    if(groups["none"]) keys.push("none");
+
+    var summaries=keys.map(function(k){
+      var g=groups[k].slice().sort(function(a,b){ return String(a.date||"").localeCompare(String(b.date||"")); });
+      var mexp=0, minc=0;
+      g.forEach(function(i){ var a=Number(i.amount)||0; if(i.type==="income") minc+=a; else mexp+=a; });
+      return { key:k, items:g, net:minc-mexp };
+    });
+
+    // 月末残高（累積）。日付なしは基礎残高に組み込む
+    var noneS=null;
+    summaries.forEach(function(s){ if(s.key==="none") noneS=s; });
+    var base=(noneS?noneS.net:0);
+    var running=base, balMap={};
+    summaries.forEach(function(s){ if(s.key!=="none"){ running+=s.net; balMap[s.key]=running; } });
+    balMap["none"]=base;
+
+    // ---- 月ナビ：① ジャンプチップ ＋ ② サマリー一覧 ----
+    var hasMonth = summaries.some(function(s){ return s.key!=="none"; });
+    if(hasMonth){
+      html+='<div class="month-nav">';
+      html+='<div class="chips">';
+      summaries.forEach(function(s){
+        var c=s.net>=0?'var(--mint)':'var(--coral)';
+        html+='<button class="chip" onclick="jumpTo(\''+s.key+'\')">'
+            + '<span class="cl">'+chipLabel(s.key)+'</span>'
+            + '<span class="cn" style="color:'+c+'">'+(s.net>=0?'+':'\u2212')+'\u00A5'+yen(Math.abs(s.net))+'</span>'
+            + '</button>';
+      });
+      html+='</div>';
+      html+='<div class="msum-lab">📊 月ごとの残高推移（タップで移動）</div>';
+      html+='<div class="msum">';
+      summaries.forEach(function(s){
+        var c=s.net>=0?'var(--mint)':'var(--coral)';
+        var bal=balMap[s.key];
+        var bc=bal>=0?'var(--ink)':'var(--coral)';
+        html+='<button class="msum-row" onclick="jumpTo(\''+s.key+'\')">'
+            + '<span class="ml">'+monthLabel(s.key)+'</span>'
+            + '<span class="mnet" style="color:'+c+'">'+(s.net>=0?'+':'\u2212')+'\u00A5'+yen(Math.abs(s.net))+'</span>'
+            + '<span class="mbal tnum" style="color:'+bc+'">\u6B8B \u00A5'+yen(bal)+'</span>'
+            + '</button>';
+      });
+      html+='</div>';
+      html+='</div>';
+    }
+
+    // ---- 各月の明細リスト（月ごとに開閉可）----
+    summaries.forEach(function(s){
+      var net=s.net;
+      var mcol = !!(state.monthCollapsed && state.monthCollapsed[s.key]);
+      html+='<button class="month-head" id="mh-'+s.key+'" onclick="toggleMonth(\''+s.key+'\')">'
+          + '<span class="m">'+monthLabel(s.key)+'</span>'
+          + '<span class="rule"></span>'
+          + '<span class="sum" style="color:'+(net>=0?'var(--mint)':'var(--coral)')+'">'+(net>=0?'+':'\u2212')+'\u00A5'+yen(Math.abs(net))+'</span>'
+          + '<span class="mchev '+(mcol?"":"up")+'">\u25BE</span>'
+          + '</button>';
+      if(!mcol){
+        html+='<div class="list">';
+        s.items.forEach(function(i){ html+=itemHtml(i); });
+        html+='</div>';
+      }
+    });
+  }
+
+  html+='<div class="footer">'
+      + '<button class="ghost" onclick="exportData()">\u2B07\uFE0F バックアップ保存</button>'
+      + '<button class="ghost" onclick="document.getElementById(\'importFile\').click()">\u2B06\uFE0F バックアップ読込</button>'
+      + '</div>';
+
+  sec.innerHTML=html;
+}
+function updateDate(id,val){
+  var it=find(id); if(!it) return;
+  it.date=val; save(); recalc();
+  // カレンダー操作中に再描画するとピッカーが閉じるため、
+  // 月の並べ替えは「✓完了」を押したとき（toggleOpen）に反映する
+}
+function jumpTo(key){
+  if(state.monthCollapsed && state.monthCollapsed[key]){ state.monthCollapsed[key]=false; renderList(); }
+  var el=document.getElementById("mh-"+key);
+  if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function toggleMonth(key){
+  if(!state.monthCollapsed) state.monthCollapsed={};
+  state.monthCollapsed[key]=!state.monthCollapsed[key];
+  renderList();
+}
+
+// ---------- backup ----------
+function exportData(){
+  var data = JSON.stringify({ items:state.items, savedAt:new Date().toISOString() }, null, 2);
+  var blob = new Blob([data], {type:"application/json"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  var d = new Date();
+  var stamp = d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2);
+  a.href=url; a.download="残高シミュレーター_backup_"+stamp+".json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+}
+function importData(ev){
+  var file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var d = JSON.parse(reader.result);
+      state.items = Array.isArray(d.items) ? d.items : [];
+      state.openId=null;
+      save(); renderList(); recalc();
+      alert("バックアップを読み込んだよ🌙");
+    }catch(e){ alert("ファイルが読めなかったみたい…JSONバックアップを選んでね💦"); }
+    ev.target.value="";
+  };
+  reader.readAsText(file);
+}
+
+// ---------- init ----------
+function init(){
+  load();
+  renderPresets();
+  setAddType(state.addType);
+  document.getElementById("addAmount").addEventListener("input", function(){ this.value = onlyDigits(this.value); });
+  document.getElementById("addName").addEventListener("keydown", function(e){ if(e.key==="Enter") addFromForm(); });
+  document.getElementById("addAmount").addEventListener("keydown", function(e){ if(e.key==="Enter") addFromForm(); });
+  renderList();
+  recalc();
+}
+init();
+</script>
+</body>
+</html>
